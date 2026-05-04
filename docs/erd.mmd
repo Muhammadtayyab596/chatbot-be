@@ -1,0 +1,39 @@
+erDiagram
+    USER ||--o{ CONVERSATION : "owns"
+    CONVERSATION ||--o{ MESSAGE : "contains"
+
+    USER {
+        ObjectId _id PK
+        string email UK
+        string passwordHash
+        string name
+        Date createdAt
+        Date updatedAt
+    }
+
+    CONVERSATION {
+        ObjectId _id PK
+        ObjectId userId FK
+        string sessionId
+        Date createdAt
+        Date updatedAt
+    }
+
+    MESSAGE {
+        ObjectId _id PK
+        ObjectId conversationId FK
+        string role
+        string content
+        Date createdAt
+        Date updatedAt
+    }
+
+    DOC_CHUNK {
+        ObjectId _id PK
+        string source
+        number chunkIndex
+        string text
+        number_array embedding
+        Date createdAt
+        Date updatedAt
+    }

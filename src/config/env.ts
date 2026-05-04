@@ -26,4 +26,11 @@ export const env = {
   TOP_K: Number(process.env.TOP_K) || 4,
   CHUNK_SIZE: Number(process.env.CHUNK_SIZE) || 500,
   CHUNK_OVERLAP: Number(process.env.CHUNK_OVERLAP) || 50,
+  JWT_SECRET: process.env.JWT_SECRET || '',
+  JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
+  BCRYPT_SALT_ROUNDS: Number(process.env.BCRYPT_SALT_ROUNDS) || 10,
 };
+
+if (!env.JWT_SECRET) {
+  throw new Error('JWT_SECRET is required. Set it in your .env file.');
+}
