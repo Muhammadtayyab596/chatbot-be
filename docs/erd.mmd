@@ -1,12 +1,20 @@
 erDiagram
     USER ||--o{ CONVERSATION : "owns"
     CONVERSATION ||--o{ MESSAGE : "contains"
+    USER ||--o{ PLAN : "creates (admin)"
+    USER ||--o{ SUBSCRIPTION : "has"
+    PLAN ||--o{ SUBSCRIPTION : "is billed by"
+    USER ||--o{ PAYMENT : "makes"
+    SUBSCRIPTION ||--o{ PAYMENT : "generates"
 
     USER {
         ObjectId _id PK
         string email UK
         string passwordHash
         string name
+        string role "user | admin"
+        string stripeCustomerId "sparse"
+        Date deletedAt "soft-delete marker"
         Date createdAt
         Date updatedAt
     }
@@ -34,6 +42,61 @@ erDiagram
         number chunkIndex
         string text
         number_array embedding
+        Date createdAt
+        Date updatedAt
+    }
+
+    PLAN {
+        ObjectId _id PK
+        string name
+        string description
+        string interval "week | month | year"
+        number amount "smallest currency unit"
+        string currency "default usd"
+        string stripeProductId
+        string stripePriceId UK
+        boolean active
+        ObjectId createdBy FK
+        Date createdAt
+        Date updatedAt
+    }
+
+    SUBSCRIPTION {
+        ObjectId _id PK
+        ObjectId user FK
+        ObjectId plan FK
+        string stripeCustomerId
+        string stripeSubscriptionId UK
+        string stripePriceId
+        string status "incomplete | trialing | active | past_due | canceled | unpaid | paused | incomplete_expired"
+        Date currentPeriodStart
+        Date currentPeriodEnd
+        boolean cancelAtPeriodEnd
+        Date canceledAt
+        Date createdAt
+        Date updatedAt
+    }
+
+    PAYMENT {
+        ObjectId _id PK
+        ObjectId user FK
+        ObjectId subscription FK
+        string stripeInvoiceId UK "sparse"
+        string stripePaymentIntentId
+        string stripeChargeId
+        number amount
+        string currency
+        string status "succeeded | failed | pending | refunded"
+        Date paidAt
+        Date createdAt
+        Date updatedAt
+    }
+
+    WEBHOOK_EVENT {
+        ObjectId _id PK
+        string stripeEventId UK
+        string type
+        Date processedAt
         Date createdAt
         Date updatedAt
     }

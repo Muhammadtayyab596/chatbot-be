@@ -34,7 +34,7 @@ export async function registerUser(email: string, password: string, name: string
 }
 
 export async function loginUser(email: string, password: string) {
-  const user = await User.findOne({ email: email.toLowerCase() });
+  const user = await User.findOne({ email: email.toLowerCase(), deletedAt: null });
   if (!user) throw new AuthError('Invalid credentials', 401);
 
   const ok = await user.comparePassword(password);
@@ -45,5 +45,5 @@ export async function loginUser(email: string, password: string) {
 }
 
 export function publicUser(user: IUser) {
-  return { id: user.id, email: user.email, name: user.name };
+  return { id: user.id, email: user.email, name: user.name, role: user.role };
 }

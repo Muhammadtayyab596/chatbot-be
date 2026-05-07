@@ -2,10 +2,15 @@ import { Schema, model, Document } from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { env } from '../config/env';
 
+export type UserRole = 'user' | 'admin';
+
 export interface IUser extends Document {
   email: string;
   passwordHash: string;
   name: string;
+  role: UserRole;
+  stripeCustomerId?: string;
+  deletedAt?: Date | null;
   createdAt: Date;
   updatedAt: Date;
   comparePassword(plain: string): Promise<boolean>;
@@ -23,6 +28,14 @@ const userSchema = new Schema<IUser>(
     },
     passwordHash: { type: String, required: true },
     name: { type: String, required: true, trim: true },
+    role: {
+      type: String,
+      enum: ['user', 'admin'],
+      default: 'user',
+      index: true,
+    },
+    stripeCustomerId: { type: String, index: true, sparse: true },
+    deletedAt: { type: Date, default: null, index: true },
   },
   {
     timestamps: true,

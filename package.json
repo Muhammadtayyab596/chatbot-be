@@ -6,6 +6,7 @@
     "build": "tsc",
     "start": "cross-env NODE_ENV=production node dist/server.js",
     "seed": "cross-env NODE_ENV=development ts-node-dev --transpile-only src/scripts/seed.ts",
+    "seed:admin": "cross-env NODE_ENV=development ts-node-dev --transpile-only src/scripts/seedAdmin.ts",
     "lint": "eslint \"src/**/*.ts\"",
     "lint:fix": "eslint \"src/**/*.ts\" --fix"
   },
@@ -17,6 +18,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.0.0",
     "openai": "^4.20.0",
+    "stripe": "^22.1.0",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1"
   },
